@@ -18,11 +18,13 @@ Checks:
      multipole spectrum NDF, fixed-lattice convergence trend, and triaxial ellipsoid
      Runcorn-escape check (sphere & homothetic = 0; constant-depth crust > 0)
   6. Theorem 3: Exact rational non-dipole fraction identity F_nd(1/2, 1, 3/2) cross-
-     checked against multipole series and archived random cases 0 & 4
+     checked against multipole series, plus exact discrete-grid anisotropic-covariance
+     reconciliation (|z| <= 2.0 for cases 1,2,3,5,7; Jensen residual documented for 0,4,6)
   7. Theorem 4: Primary-source audit consistency checks (Anand 2026 Table 1 Q10/mz
      conversion, PA mean, M_ind factor-of-10 check, Weiss 2023 F=4 equivalence &
-     formula typos)
-  8. Markdown balanced $ / $$ delimiters and summary.json consistency
+     formula typos) + Psyche prior-sensitivity thresholds
+  8. Markdown balanced $ / $$ delimiters, anti-regression check forbidding full-Runcorn
+     claims on homothetic ellipsoids, and summary.json consistency
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -249,12 +252,52 @@ def check_theorems_1_3(audit: dict) -> tuple[dict, dict]:
     ).real
     assert abs(float(j3_q.mid()) - float(certs["theorem2_unit_dipole_vs_runcorn"]["unit_dipole_multipole_shares_full_shell"]["l=3"]["J_l"])) < 1e-16
 
-    # Check triaxial ellipsoid Runcorn escape values
+    # Check triaxial ellipsoid Runcorn escape values (dipole leak only for homothetic)
     esc = re_res["runcorn_ellipsoid_escape"]
     assert esc["sphere_r05_10"]["leak_ratio_vs_uniform_rms_ref"] < 1e-13
     assert esc["homothetic_ellipsoid_05_10"]["leak_ratio_vs_uniform_rms_ref"] < 1e-13
     assert esc["offset_25_0_25_sphere_10km_crust"]["leak_ratio_vs_uniform_rms_ref"] < 1e-10
     assert esc["const_depth_10km_spin_aligned"]["leak_ratio_vs_uniform_rms_ref"] > 1e-2
+
+    # Check direct 3D external magnetic-field certificate (ellipsoid_external_field.json)
+    ef = json.load(open(os.path.join(HERE, "data", "ellipsoid_external_field.json"), encoding="utf-8"))
+    cc = ef["cross_check"]
+    assert cc["sphere_control_max_B_rms_nT"] < 1e-10, f"Sphere control leaked: {cc['sphere_control_max_B_rms_nT']}"
+    assert cc["homothetic_max_dipole_leak_ratio"] < 1e-12
+    assert cc["max_rel_err_methodA_vs_B_Brms"] < 1e-3
+    assert cc["quad_conv_rel_homothetic_0deg_1p5a"] < 1e-6
+    hom0 = ef["shells"]["homothetic_05_10_0deg"]["radii"]["1.5_a_208.5km"]
+    hom90 = ef["shells"]["homothetic_05_10_90deg_x"]["radii"]["1.5_a_208.5km"]
+    assert hom0["direct_ndf"] > 0.9999 and hom0["power_frac_l"]["3"] > 0.90 and hom0["B_rms_nT"] > 0.25
+    assert hom90["direct_ndf"] > 0.9999 and hom90["power_frac_l"]["3"] > 0.90 and hom90["B_rms_nT"] > 4.5
+    cd10 = ef["shells"]["const_depth_10km_0deg"]
+    cd40 = ef["shells"]["const_depth_40km_0deg"]
+    assert abs(cd10["dipole_leak_ratio_vs_unif_rms"] - 0.103405) < 1e-4
+    assert abs(cd40["dipole_leak_ratio_vs_unif_rms"] - 0.201698) < 1e-4
+    # Independent Method A check at 1.5_a_208.5km for homothetic_05_10_0deg (degree 3 octupole!)
+    assert abs(hom0["B_rms_nT"] - hom0["methodA_B_rms_nT"]) / hom0["B_rms_nT"] < 1e-4
+    assert abs(hom0["R_l_nT2"]["3"] - hom0["methodA_R3_nT2"]) / hom0["R_l_nT2"]["3"] < 1e-4
+
+    # Check exact Theorem 3 discrete-grid anisotropic-covariance reconciliation
+    t3g = json.load(open(os.path.join(HERE, "data", "theorem3_grid_reconciliation.json"), encoding="utf-8"))
+    mu_f = 23.0 / 27.0
+    edz2_f = 23.0 / 36.0 + (25.0 / 432.0) * math.log(5.0)
+    sp2_chk = edz2_f - mu_f * mu_f
+    st2_chk = 0.5 * (1.0 - edz2_f)
+    assert abs(t3g["sigma_par2"] - sp2_chk) < 1e-12
+    assert abs(t3g["sigma_perp2"] - st2_chk) < 1e-12
+    assert t3g["anisotropy_ratio_perp_over_par"] > 20.0
+    for c_ok in ("1", "2", "3", "5", "7"):
+        row = t3g["cases"][c_ok]
+        assert abs(row["z_score_exact_grid_mean_ratio"]) < 2.0, f"Case {c_ok} |z|>=2: {row['z_score_exact_grid_mean_ratio']}"
+        assert abs(row["rel_diff_exact_grid_mean_ratio"]) < 0.03
+    for c_hi in ("0", "4", "6"):
+        row = t3g["cases"][c_hi]
+        assert abs(row["rel_diff_exact_grid_mean_ratio"]) < 0.025
+        assert row["archive_ndf_mean"] > row["mean_ratio_given_grid_tau"]
+    assert abs(t3g["cases"]["5"]["mean_ratio_given_grid_tau"] - audit["cases"]["5"]["ndf_mean"]) < 0.002
+    assert abs(t3g["cases"]["6"]["mean_ratio_given_grid_tau"] - audit["cases"]["6"]["ndf_mean"]) < 0.015
+    assert abs(t3g["cases"]["7"]["mean_ratio_given_grid_tau"] - audit["cases"]["7"]["ndf_mean"]) < 0.002
 
     # Check deterministic convergence ordering
     cv = re_res["fixed_lattice_det_convergence"]
@@ -321,6 +364,15 @@ def check_literature() -> dict:
     assert len(lit["weiss_verbatim_formula_typos"]) == 3
     assert len(lit["anand_verbatim_findings"]) == 7
 
+    # Independently check Psyche prior-sensitivity thresholds
+    ps = json.load(open(os.path.join(HERE, "data", "psyche_prior_sensitivity.json"), encoding="utf-8"))
+    clt_fac = math.sqrt(8.0 / (3.0 * math.pi))
+    V_55 = (4.0 * math.pi / 3.0) * (111e3**3 - 55.5e3**3)
+    e_m_40 = clt_fac * math.sqrt(V_55 * (40e3)**3)
+    m_thr_40 = 2.0e14 / e_m_40
+    assert abs(ps["random_no_dynamo_crust"]["55.5km_shell_05_10"]["coherence_scales"]["lc_40km"]["M_thr_2e14_Apm"] - m_thr_40) < 1e-6
+    assert abs(ps["corrected_induced_B_rms_nT"]["R100km_2nT"]["OrbitD_186.48km"] - (1e-7 * 1e9 * math.sqrt(2.0) * 1.0e13 / (186.48e3)**3)) < 1e-8
+
     print(
         f"GATE 5 [LITERATURE]: PASS (Anand T1 18/18 max_Q10_diff={max_d:.5f} nT, "
         f"M_ind=1.000e13 A m^2 [10x error], Weiss typos=3, Anand+SI findings=7)"
@@ -355,6 +407,15 @@ def check_docs_and_summary(audit: dict, certs: dict, re_res: dict, lit: dict) ->
         s_count = sum(1 for i, ch in enumerate(joined_no_dd) if ch == "$" and (i == 0 or joined_no_dd[i - 1] != "\\"))
         assert s_count % 2 == 0, f"Unbalanced $ in {fn}: {s_count}"
 
+        # Anti-regression: forbid claiming homothetic ellipsoid satisfies full Runcorn's theorem
+        low = txt.lower()
+        for pat in [
+            r"homothetic[^.\n]{0,80}still satisf(?:y|ies) runcorn",
+            r"homothetic[^.\n]{0,80}satisf(?:y|ies) runcorn'?s theorem identically",
+            r"reconciles all 8 archived cases",
+        ]:
+            assert re.search(pat, low) is None, f"Forbidden withdrawn claim matched /{pat}/ in {fn}"
+
     summary = json.load(open(os.path.join(HERE, "summary.json"), encoding="utf-8"))
     assert summary["problem"] == "PC-014759"
     assert summary["claim_type"] == "partial_result"
@@ -363,10 +424,11 @@ def check_docs_and_summary(audit: dict, certs: dict, re_res: dict, lit: dict) ->
     assert summary["thm1_mu_s2_rational"] == certs["theorem1_sphere_offset_exact"]["mu_3_2_rational"]
     assert summary["thm2_I1_exact"] == certs["theorem2_unit_dipole_vs_runcorn"]["I1_closed_form"]
     assert summary["thm3_ndf_exact_rational"] == certs["theorem3_exact_ndf"]["ndf_exact_rational"]
+    assert summary["thm3_grid_cases_within_2sigma"] == "1,2,3,5,7"
     assert summary["lit_anand_table1_checks"] == lit["anand_table1_count"]
     assert summary["lit_weiss_formula_typos"] == len(lit["weiss_verbatim_formula_typos"])
     assert summary["lit_anand_findings"] == len(lit["anand_verbatim_findings"])
-    print(f"GATE 6 [DOCS_SUMMARY]: PASS ({len(md_files)} markdown files balanced $, summary.json valid)")
+    print(f"GATE 6 [DOCS_SUMMARY]: PASS ({len(md_files)} markdown files balanced $, anti-regression clean, summary.json valid)")
     return summary
 
 
@@ -494,6 +556,26 @@ def run_tamper_suite() -> None:
             d = json.load(open(p)); d["theorem1_sphere_offset_exact"]["mu_3_2_rational"] = "22/27"
             open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/theorems_1_3_certs.json")
 
+        def m17_homothetic_runcorn_claim(dst: str) -> None:
+            p = os.path.join(dst, "README.md")
+            open(p, "a", encoding="utf-8").write("\nHomothetic triaxial ellipsoids still satisfy Runcorn.\n")
+            rehash_manifest(dst, "README.md")
+
+        def m18_homothetic_zero_octupole(dst: str) -> None:
+            p = os.path.join(dst, "data", "ellipsoid_external_field.json")
+            d = json.load(open(p)); d["shells"]["homothetic_05_10_0deg"]["radii"]["1.5_a_208.5km"]["power_frac_l"]["3"] = 0.0
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/ellipsoid_external_field.json")
+
+        def m19_thm3_grid_case5_corrupt(dst: str) -> None:
+            p = os.path.join(dst, "data", "theorem3_grid_reconciliation.json")
+            d = json.load(open(p)); d["cases"]["5"]["mean_ratio_given_grid_tau"] = 0.08435
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/theorem3_grid_reconciliation.json")
+
+        def m20_psyche_M_thr_corrupt(dst: str) -> None:
+            p = os.path.join(dst, "data", "psyche_prior_sensitivity.json")
+            d = json.load(open(p)); d["random_no_dynamo_crust"]["55.5km_shell_05_10"]["coherence_scales"]["lc_40km"]["M_thr_2e14_Apm"] = 10.0
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/psyche_prior_sensitivity.json")
+
         tests = [
             ("01_manifest_readme", m01_manifest_corrupt_readme),
             ("02_archive_problem_id", m02_archive_manifest_wrong_problem),
@@ -511,6 +593,10 @@ def run_tamper_suite() -> None:
             ("14_unbalanced_dollar", m14_unbalanced_latex_dollar),
             ("15_summary_claim_type", m15_summary_wrong_claim_type),
             ("16_thm1_mu_s2_rational", m16_thm1_mu_s2_rational),
+            ("17_homothetic_runcorn_claim", m17_homothetic_runcorn_claim),
+            ("18_homothetic_zero_octupole", m18_homothetic_zero_octupole),
+            ("19_thm3_grid_case5_corrupt", m19_thm3_grid_case5_corrupt),
+            ("20_psyche_M_thr_corrupt", m20_psyche_M_thr_corrupt),
         ]
         passed = sum(test_mutation(n, fn) for n, fn in tests)
         print(f"TAMPER_TESTS_REJECTED={passed}/{len(tests)}")
