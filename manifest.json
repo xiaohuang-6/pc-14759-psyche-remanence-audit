@@ -1,0 +1,85 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4304,
+      "sha256": "e70c415622102428e55c9478643f9fa9b9c253081045a2e91f74fb581f76b824"
+    },
+    "archive/README.md": {
+      "bytes": 1504,
+      "sha256": "a315dbe2385fc57cd2da6816bad1c49b09686624426aa14001d818cf1cfb0c20"
+    },
+    "archive/problem.json": {
+      "bytes": 3970,
+      "sha256": "25111a8e10b8d44407ac6bce94fd053357ac419985d719ef0f7d93e03d9b224a"
+    },
+    "archive/results_0.json.gz": {
+      "bytes": 118661,
+      "sha256": "66ff6b2c1528a7015baebf1a9af246019cb8297a383abc4bfe82114a65b997be"
+    },
+    "archive/results_1.json.gz": {
+      "bytes": 120449,
+      "sha256": "46284e15c1b1e89c99c2c5c26375aa5d965faf12dc6bcf0a9c908296f821ca60"
+    },
+    "archive/results_2.json.gz": {
+      "bytes": 119593,
+      "sha256": "ff87def4eb17e76924a7b3c11b7c2d53ac2060a1e969dfd9f011ab47948b2051"
+    },
+    "archive/results_3.json.gz": {
+      "bytes": 121519,
+      "sha256": "8e3e6063f9d7b1ea985bffb53016dc59ef5db1ba6ad900d2c3ef3d0905a6846b"
+    },
+    "archive/solve.cpp": {
+      "bytes": 6915,
+      "sha256": "86a3cd2ecdfbf149ba3e4c46275ddcad9a217bef7a09dcd5df12d0bc195a8beb"
+    },
+    "data/archive_audit.json": {
+      "bytes": 20068,
+      "sha256": "520d3188437a0f471784ec2253cfd601c5daa1c7854d5a90623942867985db5d"
+    },
+    "data/archive_manifest.json": {
+      "bytes": 1801,
+      "sha256": "1891a092aca1c71ad9186f87c7d3cd13dfadab9f7bf3e55d59be1c37dbaf3dbb"
+    },
+    "data/literature_audit.json": {
+      "bytes": 7990,
+      "sha256": "f7851c7a1fdf609454066dab203850611c30529311104f5836277e037099bda7"
+    },
+    "data/runcorn_and_ellipsoid.json": {
+      "bytes": 6431,
+      "sha256": "e492513385430338cc270f00d4ae086adeabbc19d72767bb48b1fa9174f05ddf"
+    },
+    "data/theorems_1_3_certs.json": {
+      "bytes": 9691,
+      "sha256": "9a1865a1ac626bd65208784406860e8df3d61978fbd111b6b85c9ee8cfa19361"
+    },
+    "log.md": {
+      "bytes": 3104,
+      "sha256": "30de6fbdd94f1f44104a9fbd4ba4549dacc8ba2be3427c90b910d0af7bd21348"
+    },
+    "proof.md": {
+      "bytes": 23051,
+      "sha256": "c55aedbcc930050c1f39541043c5c3c923b985fc579c692f5023b5657bb55700"
+    },
+    "solve_fixed.cpp.gz": {
+      "bytes": 5845,
+      "sha256": "321bbe7bfe550568731f225c66f6ab4121e21a0858fa7fafee679a42ecbbe5c8"
+    },
+    "summary.json": {
+      "bytes": 1226,
+      "sha256": "a1c7bfccf24fc6209b1b450a603329496a646b6fae840747f2e047353d707fbb"
+    },
+    "trace/events.jsonl": {
+      "bytes": 1886,
+      "sha256": "b05c9385b17a4ac29cf4e327c41fef2eae5c0205b2f9ebe17ae14eb1d1e1f190"
+    },
+    "verify.py": {
+      "bytes": 26859,
+      "sha256": "3863d5cba1d3ce5d0e8410f8f1c88eb9bd348bfdae977315d608dacb0c84359c"
+    },
+    "verify.sh": {
+      "bytes": 241,
+      "sha256": "cba1d0f7e729d0c138c5a7c936b037d5038c106f359e0a6d458dff92a60d5393"
+    }
+  },
+  "problem": "PC-014759"
+}

@@ -1,0 +1,216 @@
+{
+  "fixed_lattice_det_convergence": {
+    "dx09": {
+      "linear_dipole": {
+        "dx": 0.09,
+        "mean_m_over_M": 4550369184036.839,
+        "mean_ndf": 0.7755143279903913,
+        "mean_signed_axis_cos": -0.0889143745969996,
+        "n_reps": 8
+      },
+      "spin_aligned": {
+        "dx": 0.09,
+        "mean_m_over_M": 4204361646782972.5,
+        "mean_ndf": 0.00013712816318840176,
+        "mean_signed_axis_cos": 1.0,
+        "n_reps": 8
+      },
+      "unit_dipole": {
+        "dx": 0.09,
+        "mean_m_over_M": 590818199221134.9,
+        "mean_ndf": 0.006250685158674894,
+        "mean_signed_axis_cos": -0.9999253361851514,
+        "n_reps": 8
+      }
+    },
+    "dx12": {
+      "linear_dipole": {
+        "dx": 0.12,
+        "mean_m_over_M": 8899159275213.625,
+        "mean_ndf": 0.7495511562502896,
+        "mean_signed_axis_cos": -0.2255693567889449,
+        "n_reps": 8
+      },
+      "spin_aligned": {
+        "dx": 0.12,
+        "mean_m_over_M": 4189775862167966.0,
+        "mean_ndf": 0.00035171511545746754,
+        "mean_signed_axis_cos": 1.0,
+        "n_reps": 8
+      },
+      "unit_dipole": {
+        "dx": 0.12,
+        "mean_m_over_M": 593401491141964.9,
+        "mean_ndf": 0.014710155252266889,
+        "mean_signed_axis_cos": -0.9995228072719478,
+        "n_reps": 8
+      }
+    },
+    "dx18": {
+      "linear_dipole": {
+        "dx": 0.18,
+        "mean_m_over_M": 18332149551912.36,
+        "mean_ndf": 0.8112438418136583,
+        "mean_signed_axis_cos": 0.009894946397512205,
+        "n_reps": 16
+      },
+      "spin_aligned": {
+        "dx": 0.18,
+        "mean_m_over_M": 3882329678105996.0,
+        "mean_ndf": 0.0018133113962779776,
+        "mean_signed_axis_cos": 1.0,
+        "n_reps": 16
+      },
+      "unit_dipole": {
+        "dx": 0.18,
+        "mean_m_over_M": 540520219656361.7,
+        "mean_ndf": 0.09254324541883557,
+        "mean_signed_axis_cos": -0.9986926573934936,
+        "n_reps": 16
+      }
+    },
+    "dx24": {
+      "linear_dipole": {
+        "dx": 0.24,
+        "mean_m_over_M": 25089924765005.406,
+        "mean_ndf": 0.8442589105962539,
+        "mean_signed_axis_cos": -0.21415919681454326,
+        "n_reps": 16
+      },
+      "spin_aligned": {
+        "dx": 0.24,
+        "mean_m_over_M": 3876938476704002.0,
+        "mean_ndf": 0.0059501781864048225,
+        "mean_signed_axis_cos": 1.0,
+        "n_reps": 16
+      },
+      "unit_dipole": {
+        "dx": 0.24,
+        "mean_m_over_M": 559454445882580.4,
+        "mean_ndf": 0.23118887794441265,
+        "mean_signed_axis_cos": -0.9951942161274137,
+        "n_reps": 16
+      }
+    },
+    "dx36": {
+      "linear_dipole": {
+        "dx": 0.36,
+        "mean_m_over_M": 68435789748454.31,
+        "mean_ndf": 0.8112324786265114,
+        "mean_signed_axis_cos": 0.22218647488459614,
+        "n_reps": 16
+      },
+      "spin_aligned": {
+        "dx": 0.36,
+        "mean_m_over_M": 3788611396200001.0,
+        "mean_ndf": 0.035667201920650794,
+        "mean_signed_axis_cos": 1.0,
+        "n_reps": 16
+      },
+      "unit_dipole": {
+        "dx": 0.36,
+        "mean_m_over_M": 532181944346751.9,
+        "mean_ndf": 0.605129690748142,
+        "mean_signed_axis_cos": -0.962835091621999,
+        "n_reps": 16
+      }
+    }
+  },
+  "runcorn_ellipsoid_escape": {
+    "axes_km": [
+      139.0,
+      119.0,
+      85.5
+    ],
+    "const_depth_10km_45deg": {
+      "label": "const_depth_10km_45deg",
+      "leak_ratio_vs_uniform_rms_ref": 0.0896519654000927,
+      "net_dipole_vec_norm_to_rms_ref": [
+        -0.05187661087115671,
+        -1.7901726295476833e-18,
+        0.07311834342093645
+      ],
+      "shell_volume_km3": 1423298.8589721806,
+      "tilt_deg": 45.0
+    },
+    "const_depth_10km_spin_aligned": {
+      "label": "const_depth_10km_0deg",
+      "leak_ratio_vs_uniform_rms_ref": 0.10340495292414183,
+      "net_dipole_vec_norm_to_rms_ref": [
+        -4.37425825371525e-19,
+        -1.9806165263080753e-18,
+        0.10340495292414183
+      ],
+      "shell_volume_km3": 1423298.8589721806,
+      "tilt_deg": 0.0
+    },
+    "const_depth_40km_45deg": {
+      "label": "const_depth_40km_45deg",
+      "leak_ratio_vs_uniform_rms_ref": 0.1738788726450454,
+      "net_dipole_vec_norm_to_rms_ref": [
+        -0.09946309493096052,
+        3.344299045293492e-18,
+        0.1426217202920602
+      ],
+      "shell_volume_km3": 4279489.627186873,
+      "tilt_deg": 45.0
+    },
+    "const_depth_40km_spin_aligned": {
+      "label": "const_depth_40km_0deg",
+      "leak_ratio_vs_uniform_rms_ref": 0.20169757112601347,
+      "net_dipole_vec_norm_to_rms_ref": [
+        -7.917374633744063e-19,
+        4.129702608960903e-18,
+        0.20169757112601347
+      ],
+      "shell_volume_km3": 4279489.627186873,
+      "tilt_deg": 0.0
+    },
+    "homothetic_ellipsoid_05_10": {
+      "label": "homothetic_ellipsoid_0.5_to_1.0",
+      "leak_ratio_vs_uniform_rms_ref": 1.1651921412417667e-14,
+      "net_dipole_vec_norm_to_rms_ref": [
+        2.389762939270001e-18,
+        6.536550709163022e-18,
+        -1.1651919333899254e-14
+      ],
+      "shell_volume_km3": 5183517.137282129,
+      "tilt_deg": 0.0
+    },
+    "note_offset_sphere_exact_zero": "Even an off-center internal dipole inside a concentric spherical shell satisfies Runcorn's theorem identically (because its scalar potential is harmonic everywhere inside r < r_in and decays as O(r^{-k-1})).",
+    "offset_25_0_25_sphere_05_10": {
+      "label": "offset_sphere_0.5_1.0",
+      "leak_ratio_vs_uniform_rms_ref": 8.543623314177326e-15,
+      "net_dipole_vec_norm_to_rms_ref": [
+        7.960075493364e-15,
+        8.74331065529745e-18,
+        -3.103324190125649e-15
+      ],
+      "r_in": 0.5,
+      "r_out": 1.0
+    },
+    "offset_25_0_25_sphere_10km_crust": {
+      "label": "offset_sphere_10km",
+      "leak_ratio_vs_uniform_rms_ref": 4.438719975558119e-15,
+      "net_dipole_vec_norm_to_rms_ref": [
+        3.280359970452592e-15,
+        -4.1483492126021305e-18,
+        -2.990226793550908e-15
+      ],
+      "r_in": 0.9099099099099099,
+      "r_out": 1.0
+    },
+    "sphere_r05_10": {
+      "label": "sphere_0.5_to_1.0",
+      "leak_ratio_vs_uniform_rms_ref": 1.1651921412417697e-14,
+      "net_dipole_vec_norm_to_rms_ref": [
+        2.389762939270007e-18,
+        6.536550709163039e-18,
+        -1.1651919333899284e-14
+      ],
+      "shell_volume_km3": 5183517.137282115,
+      "tilt_deg": 0.0
+    },
+    "vol_equiv_radius_km": 112.24731435052107
+  }
+}

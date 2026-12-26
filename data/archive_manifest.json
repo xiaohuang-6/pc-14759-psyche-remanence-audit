@@ -1,0 +1,43 @@
+{
+  "files": {
+    "archive/README.md": {
+      "bytes": 1504,
+      "sha256": "a315dbe2385fc57cd2da6816bad1c49b09686624426aa14001d818cf1cfb0c20"
+    },
+    "archive/problem.json": {
+      "bytes": 3970,
+      "sha256": "25111a8e10b8d44407ac6bce94fd053357ac419985d719ef0f7d93e03d9b224a"
+    },
+    "archive/results_0.json.gz": {
+      "bytes": 118661,
+      "sha256": "66ff6b2c1528a7015baebf1a9af246019cb8297a383abc4bfe82114a65b997be",
+      "uncompressed_bytes": 624731,
+      "uncompressed_sha256": "7e31b6038766947f4d34cd55a0e53a72c1dbcc360666babdbb32e0c9090f883b"
+    },
+    "archive/results_1.json.gz": {
+      "bytes": 120449,
+      "sha256": "46284e15c1b1e89c99c2c5c26375aa5d965faf12dc6bcf0a9c908296f821ca60",
+      "uncompressed_bytes": 626067,
+      "uncompressed_sha256": "fe6d3c338ba03ba3a29e1fa74c27813020d13ca3b60d349d914729722b89be43"
+    },
+    "archive/results_2.json.gz": {
+      "bytes": 119593,
+      "sha256": "ff87def4eb17e76924a7b3c11b7c2d53ac2060a1e969dfd9f011ab47948b2051",
+      "uncompressed_bytes": 622144,
+      "uncompressed_sha256": "8d3e5a162e048e133aa30a698abd52bb456761770e766cf7affd1f9de976cc67"
+    },
+    "archive/results_3.json.gz": {
+      "bytes": 121519,
+      "sha256": "8e3e6063f9d7b1ea985bffb53016dc59ef5db1ba6ad900d2c3ef3d0905a6846b",
+      "uncompressed_bytes": 622160,
+      "uncompressed_sha256": "3245103d588261170e7565efa9d2d0539e88de962724c411c30fce22eb0ae697"
+    },
+    "archive/solve.cpp": {
+      "bytes": 6915,
+      "sha256": "86a3cd2ecdfbf149ba3e4c46275ddcad9a217bef7a09dcd5df12d0bc195a8beb"
+    }
+  },
+  "original_compiler_flags": "g++ -O3 -march=znver3 -std=c++17 -fopenmp solve.cpp -o solve",
+  "problem": "PC-014759",
+  "redaction_note": "Original batch submission script and scheduler logs omitted to avoid publishing cluster metadata."
+}

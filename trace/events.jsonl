@@ -1,0 +1,9 @@
+{"step": 1, "phase": "intake", "action": "check_existing_issues", "target": "OpenRSI-Foundation/physics-commons", "outcome": "zero_prior_issues_for_PC-14759_and_PC-014759"}
+{"step": 2, "phase": "intake", "action": "fetch_primary_open_access_sources", "targets": ["PMC10049963", "PMC13194380", "arXiv:2503.17311v2", "arXiv:2105.08852v3"], "outcome": "ok_xml_and_latex_sources_inspected"}
+{"step": 3, "phase": "archive", "action": "lossless_gzip_and_sha256_manifest", "rows": 16384, "outcome": "7_files_verified_scheduler_logs_omitted"}
+{"step": 4, "phase": "repair", "action": "write_portable_iso_cpp17_solve_fixed", "flags": "-O3 -std=c++17 -Wall -Wextra -Wpedantic -Werror", "outcome": "zero_warnings_gpp_14_3_0"}
+{"step": 5, "phase": "compute", "action": "full_16384_row_replay_and_grid_audit", "max_rel_err": "4.968e-09", "nonfinite": 0, "c2_antiparallel": 1.0, "c6_antiparallel": 0.9722, "dx036_std_vr_legacy_vs_fixed": [0.03865, 0.02987], "outcome": "ok"}
+{"step": 6, "phase": "certify", "action": "arb_95dps_theorems_1_3_and_runcorn_ellipsoid", "bug_caught": "int_cf_truncation_in_Jl_fixed_to_rational", "I1_quad_ub": "5.188e-95", "unit_dip_ndf_full": "0.000778965820468935891", "thm3_ndf_exact": "2446859/2894859", "mp_diff_ub": "2.310e-84", "const_10km_leak": 0.103405, "const_40km_leak": 0.201698, "outcome": "ok_21s_zero_stderr"}
+{"step": 7, "phase": "theory", "action": "derive_exact_rational_mu_S2_3_2", "exact_value": "23/27", "var_total": "200/729", "c1_match_pct": 0.34, "c2_match_pct": 0.43, "outcome": "ok"}
+{"step": 8, "phase": "audit", "action": "primary_source_quantitative_audit", "anand_table1_rows": 18, "max_Q10_diff_nT": 0.004651, "M_ind_error_factor": 10.0, "anand_si_findings": 7, "weiss_typos": 3, "outcome": "ok"}
+{"step": 9, "phase": "verify", "action": "run_verify_x2_tamper16_clean_clone", "gates": 6, "tamper_tests": 16, "outcome": "pending_execution"}

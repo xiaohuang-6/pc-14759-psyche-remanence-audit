@@ -1,0 +1,263 @@
+{
+  "precision_dps": 95,
+  "theorem1_cooling_volume": {
+    "dx_ratio_3_pow_3_2": "5.19615242270663188",
+    "exact_p_gt_2e14_a13_mf": "0.997009992576882",
+    "exact_p_gt_2e14_a2_mf": "0.634768609312135",
+    "expected_V_c_unit": "3.0111309652634390270",
+    "expected_f_V": "0.82154807557499401614",
+    "expected_m_over_M_a13": "2693311562687428.48",
+    "expected_m_over_M_a2": "378461432533218.803",
+    "r_c_at_200Myr": "0.5",
+    "r_c_at_20Myr": "0.84188611699158103340",
+    "random_walk_a0": {
+      "dx012": {
+        "exact_clt_p_gt_2e14": "0.328428095690024",
+        "expected_N_cells": "2121.05985485422",
+        "expected_m_over_M_clt": "1.00276361284290e+14",
+        "rms_m_over_M": "1.08840151241776e+14"
+      },
+      "dx036": {
+        "exact_clt_p_gt_2e14": "0.685663966093718",
+        "expected_N_cells": "78.5577724020081",
+        "expected_m_over_M_clt": "5.21051257627571e+14",
+        "rms_m_over_M": "5.65550015562710e+14"
+      }
+    },
+    "std_f_V": "0.14283541651666806242",
+    "sympy_E_f_V": "181/210 - 67*sqrt(10)/5250"
+  },
+  "theorem1_projected_normal": {
+    "checks": {
+      "1/1": {
+        "edz2_closed": "0.4495569180141526636364559",
+        "edz2_quad_diff_ub": "1.122e-94",
+        "mu_closed": "0.4839414490382866995956604",
+        "mu_quad_diff_ub": "7.901e-95",
+        "var_parallel": "0.2153575919168760208754869",
+        "var_per_cell_total": "0.7658006739027233572390309",
+        "var_perp_each": "0.2752215409929236681817720"
+      },
+      "1/2": {
+        "edz2_closed": "0.3655085219117578656546475",
+        "edz2_quad_diff_ub": "2.320e-89",
+        "mu_closed": "0.2594865394131192892724941",
+        "mu_quad_diff_ub": "7.651e-90",
+        "var_parallel": "0.2981752577751615553490613",
+        "var_per_cell_total": "0.9326667358634036896944138",
+        "var_perp_each": "0.3172457390441210671726763"
+      },
+      "2/1": {
+        "edz2_closed": "0.6599970186413522314205354",
+        "edz2_quad_diff_ub": "2.903e-88",
+        "mu_closed": "0.7698657685909192411501402",
+        "mu_quad_diff_ub": "2.967e-88",
+        "var_parallel": "0.06730371699326541624329000",
+        "var_per_cell_total": "0.4073066983519131848227546",
+        "var_perp_each": "0.1700014906793238842897323"
+      },
+      "3/1": {
+        "edz2_closed": "0.8069012503086570443940540",
+        "edz2_quad_diff_ub": "6.082e-80",
+        "mu_closed": "0.8894436357739496145141317",
+        "mu_quad_diff_ub": "6.173e-80",
+        "var_parallel": "0.01579126908987470191445988",
+        "var_per_cell_total": "0.2088900187812176575204059",
+        "var_perp_each": "0.09654937484567147780297302"
+      },
+      "3/2": {
+        "edz2_closed": "0.5568214577896179775194562",
+        "edz2_quad_diff_ub": "1.502e-92",
+        "mu_closed": "0.6540154594780133412582505",
+        "mu_quad_diff_ub": "1.546e-92",
+        "var_parallel": "0.1290852365533810667086828",
+        "var_per_cell_total": "0.5722637787637630891892266",
+        "var_perp_each": "0.2215892711051910112402719"
+      }
+    },
+    "max_quad_diff_ub": "6.173e-80",
+    "mu_3_2": "0.6540154594780133412582505",
+    "sympy_edz2_expr": "1 - 2/kappa**2 + (2*sqrt(2)/kappa**3)*DawsonF(kappa/sqrt(2))",
+    "sympy_mu_expr": "(1 - 1/kappa**2)*erf(kappa/sqrt(2)) + sqrt(2/pi)*exp(-kappa**2/2)/kappa"
+  },
+  "theorem1_sphere_offset_exact": {
+    "archive_m_over_M_c1": 3496098288284012.0,
+    "archive_m_over_M_c2": 495047745249189.4,
+    "archive_m_over_M_c3": 3496879397221970.5,
+    "archive_p_gt_2e14_c1": 1.0,
+    "archive_p_gt_2e14_c2": 0.6845703125,
+    "checks": {
+      "1/1": {
+        "edz2_decimal": "0.50000000000000000000",
+        "edz2_exact": "1/2",
+        "mu_decimal": "0.66666666666666662966",
+        "mu_exact": "2/3",
+        "var_total_decimal": "0.55555555555555558023",
+        "var_total_exact": "5/9"
+      },
+      "1/2": {
+        "edz2_decimal": "0.36796941237581171080",
+        "edz2_exact": "-1/4 + 9*log(3)/16",
+        "mu_decimal": "0.33333333333333331483",
+        "mu_exact": "1/3",
+        "var_total_decimal": "0.88888888888888883955",
+        "var_total_exact": "8/9"
+      },
+      "2/1": {
+        "edz2_decimal": "0.84199235309395292770",
+        "edz2_exact": "9*log(3)/64 + 11/16",
+        "mu_decimal": "0.91666666666666662966",
+        "mu_exact": "11/12",
+        "var_total_decimal": "0.15972222222222220989",
+        "var_total_exact": "23/144"
+      },
+      "3/1": {
+        "edz2_decimal": "0.92759916461035418767",
+        "edz2_exact": "8*log(2)/27 + 13/18",
+        "mu_decimal": "0.96296296296296290951",
+        "mu_exact": "26/27",
+        "var_total_decimal": "0.07270233196159121836",
+        "var_total_exact": "53/729"
+      },
+      "3/2": {
+        "edz2_decimal": "0.73202765696956595409",
+        "edz2_exact": "25*log(5)/432 + 23/36",
+        "mu_decimal": "0.85185185185185186008",
+        "mu_exact": "23/27",
+        "var_total_decimal": "0.27434842249657065416",
+        "var_total_exact": "200/729"
+      }
+    },
+    "exact_p_gt_2e14_a13_mf": "0.999992403064547",
+    "exact_p_gt_2e14_a2_mf": "0.692156638138446",
+    "expected_m_over_M_a13": "3508024786020246.47",
+    "expected_m_over_M_a2": "492944115442221.167",
+    "formula": "mu_S2(kappa) = 2*kappa/3 (0 <= kappa <= 1), 1 - 1/(3*kappa^2) (kappa >= 1)",
+    "mu_3_2_decimal": "0.8518518518518518518519",
+    "mu_3_2_rational": "23/27",
+    "var_total_3_2_decimal": "0.2743484224965706447188",
+    "var_total_3_2_rational": "200/729"
+  },
+  "theorem2_unit_dipole_vs_runcorn": {
+    "I1_closed_form": "1 - (sqrt(3)/2)*ln(2 + sqrt(3))",
+    "I1_quad_diff_ub": "5.188e-95",
+    "I1_value": "-0.1405189944514195212966414",
+    "J1_vs_I1_diff_ub": "5.157e-95",
+    "ratio_a2_over_a1_exact": "0.14051899445141952130",
+    "runcorn_legendre_orthogonality_zero_l1_15": {
+      "1": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "unit_dipole_full_shell_r05_10_ndf_r15": "0.000778965820468935891",
+    "unit_dipole_multipole_shares_full_shell": {
+      "l=1": {
+        "J_l": "-0.140518994451419521",
+        "power_fraction": "0.999221034179531"
+      },
+      "l=3": {
+        "J_l": "0.00938135488639576470",
+        "power_fraction": "0.000776421255888141"
+      },
+      "l=5": {
+        "J_l": "-0.00134490946571822063",
+        "power_fraction": "2.53038503051429e-6"
+      },
+      "l=7": {
+        "J_l": "0.000249801632464592223",
+        "power_fraction": "1.40731135167864e-8"
+      },
+      "l=9": {
+        "J_l": "-5.31133593249917622e-5",
+        "power_fraction": "1.05469215450552e-10"
+      }
+    },
+    "unit_dipole_tau_avg_ndf_r15": 0.0009513928360632687
+  },
+  "theorem3_exact_ndf": {
+    "mean_field_plus_fluct_predictions": {
+      "case_0": {
+        "archive_ndf_mean": 0.853340169790817,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.8452428943862205,
+        "ratio_of_exp_tau_avg": 0.8452428943862204
+      },
+      "case_1": {
+        "archive_ndf_mean": 0.0023223553757601195,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.001964415881136389,
+        "ratio_of_exp_tau_avg": 0.0015963523051787522
+      },
+      "case_2": {
+        "archive_ndf_mean": 0.10112128227242907,
+        "continuum_dx0_ndf": 0.0009513928360632687,
+        "mean_ratio_of_exp_given_tau": 0.08603433489604195,
+        "ratio_of_exp_tau_avg": 0.0743983833814726
+      },
+      "case_3": {
+        "archive_ndf_mean": 0.002338080613234684,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.001964415881136389,
+        "ratio_of_exp_tau_avg": 0.0015963523051787522
+      },
+      "case_4": {
+        "archive_ndf_mean": 0.8548746616378251,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.8452428943862205,
+        "ratio_of_exp_tau_avg": 0.8452428943862204
+      },
+      "case_5": {
+        "archive_ndf_mean": 0.07389022887818014,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.04867638379112754,
+        "ratio_of_exp_tau_avg": 0.040998431482901145
+      },
+      "case_6": {
+        "archive_ndf_mean": 0.6962073805661457,
+        "continuum_dx0_ndf": 0.0009513928360632687,
+        "mean_ratio_of_exp_given_tau": 0.5889862131691669,
+        "ratio_of_exp_tau_avg": 0.5907247135237347
+      },
+      "case_7": {
+        "archive_ndf_mean": 0.07448327233089509,
+        "continuum_dx0_ndf": 0.0,
+        "mean_ratio_of_exp_given_tau": 0.04867638379112754,
+        "ratio_of_exp_tau_avg": 0.040998431482901145
+      }
+    },
+    "mean_inv_y6_decimal": "0.5672857142857142857143",
+    "mean_inv_y6_rational": "3971/7000",
+    "model_note": "Uses exact uniform-sphere offset mean mu_S2(3/2) = 23/27 (matches solve.cpp line 92-94 where d is normalized onto S^2 before adding kappa*a).",
+    "multipole_sum_diff_ub": "2.310e-84",
+    "multipole_terms_l1_10": {
+      "1": "0.175582990397805213",
+      "10": "0.00746782629847883739",
+      "2": "0.259193938206283885",
+      "3": "0.235968674926150921",
+      "4": "0.175823844979969554",
+      "5": "0.117387935640573280",
+      "6": "0.0730681437965971903",
+      "7": "0.0433036054528339620",
+      "8": "0.0247454837851165599",
+      "9": "0.0137475696561060268"
+    },
+    "ndf_exact_decimal": "0.8452428943862205378569",
+    "ndf_exact_rational": "2446859/2894859",
+    "ndf_shell_r05_10_orbitC_ro271_dec": 0.3805962896998119,
+    "ndf_shell_r05_10_orbitD_ro168_dec": 0.753493758469209,
+    "ndf_thin_crust_r09_10_ro15": "11387231/12497247",
+    "ndf_thin_crust_r09_10_ro15_dec": 0.9111791580977795
+  }
+}

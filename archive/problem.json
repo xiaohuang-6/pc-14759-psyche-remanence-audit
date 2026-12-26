@@ -1,0 +1,54 @@
+{
+  "id": "PC-014759",
+  "no": 14759,
+  "title": "Existence of remanent magnetization from an ancient internal core dynamo at asteroid (16) Psyche",
+  "summary": "Does asteroid Psyche carry leftover magnetization from an ancient core dynamo, and what are the strength and shape of its field?",
+  "statement": "Main-belt asteroid (16) Psyche (mean radius ~111 km; bulk density estimated at ~3,400-4,100 kg m^-3, implying roughly 30-60 vol% metal mixed with silicates and/or pore space) may be the exposed metallic core, or a core with a thin relict mantle, of an early planetesimal that melted and differentiated, or it may instead be an unmelted, metal-rich primordial aggregate that never generated a dynamo. A planetesimal core dynamo, which would have operated for at most a few hundred million years, could have left natural remanent magnetization in Psyche's metal or in fine FeNi grains in relict silicates, provided these cooled below their magnetic ordering temperatures while the dynamo was active. Determine Psyche's remanent magnetic dipole moment (or a robust upper limit) and the topology of any remanent field, and establish whether that remanence records an ancient internal core dynamo. The Psyche magnetometer is required to detect a dipole moment of 2 x 10^14 A m^2, the moment expected for a crust randomly magnetized with ~40-km coherence at the lower end of the remanence intensities of known iron meteorites. Weiss et al. (2023) argue that a larger moment would likely indicate a past dynamo. However, MHD models of magnetization by the early solar wind at Psyche's present 98-degree obliquity reach net dipole moments up to ~2.7 x 10^14 A m^2 in the most favourable modelled orbital configuration, so exceeding the requirement is not by itself diagnostic. A non-detection would be indeterminate. Attribution requires measuring the field's spatial structure and temporal stability; separating remanence from fields produced by the present-day solar-wind interaction and by electromagnetic induction in the conducting interior (complicated by Psyche's high obliquity); and distinguishing dynamo-imparted remanence from remanence acquired in ancient external fields. Magnetohydrodynamic models predict a predominantly spin-axis-aligned dipole for early-solar-wind magnetization, a spin-axis-misaligned dipole (impact-disrupted fragment) or a strongly multipolar field (largely intact body) for dynamo magnetization, and a strongly multipolar field for magnetization in the solar nebula. Topology alone is therefore not decisive and must be combined with compositional and geological context.",
+  "field": "astrophysics",
+  "sub": "sun-and-solar-system",
+  "also": [
+    "plasma",
+    "materials"
+  ],
+  "tags": [
+    "asteroid (16) Psyche",
+    "planetesimal dynamo",
+    "remanent magnetization",
+    "paleomagnetism",
+    "planetary differentiation",
+    "solar wind interaction",
+    "electromagnetic induction"
+  ],
+  "type": "numerical_bound",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2022,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "title": "The Psyche Magnetometry Investigation",
+      "venue": "Space Science Reviews",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/s11214-023-00965-z",
+      "role": "posed"
+    },
+    {
+      "title": "A Review of Electromagnetic Induction on Planetary Bodies",
+      "venue": "Surveys in Geophysics",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s10712-025-09896-6",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "needs_data": true,
+  "settled": [
+    {
+      "text": "2026 MHD simulation study predicting distinguishable remanent magnetic-field topologies at (16) Psyche for early solar-wind magnetization versus core-dynamo magnetization, while awaiting in situ orbital measurements.",
+      "url": "https://doi.org/10.1029/2025JE009219",
+      "locator": ""
+    }
+  ]
+}

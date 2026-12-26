@@ -1,0 +1,298 @@
+{
+  "anand_PA_check": {
+    "P2_Q20_symmetry_gap_vs_P4P6P8_nT": 0.09,
+    "PA_Q10_tab": -15.59,
+    "PA_Q20_tab": -0.01,
+    "PA_mz_tab": -213.2,
+    "mean_P1_P8_Q10": -15.58875,
+    "mean_P1_P8_Q20": -0.011250000000000038,
+    "mean_P1_P8_mz": -213.20125,
+    "note": "P2 has Q20=-3.10 nT while P4, P6, P8 have +3.01, +3.01, -3.01 nT; this 0.09 nT difference accounts for mean(P1..P8)=-0.01125 -> PA=-0.01 nT."
+  },
+  "anand_equation_checks": {
+    "B_amp_n1000_v1000_uT": 2.050306659541003,
+    "M_ind_R100km_2nT_Am2": 10000000000000.0,
+    "M_ind_R111km_2nT_Am2": 13676310000000.002,
+    "M_ind_error_factor_R100": 10.0,
+    "M_ind_paper_claim_Am2": 100000000000000.0,
+    "M_req_213km_Am2": 1253105477345431.5,
+    "M_req_275p5km_Am2": 2711525091164038.5,
+    "M_req_301km_orbitC_Am2": 3536293516300918.0,
+    "r_M_P3_2p66e14_km": 127.06061104135071,
+    "r_M_for_2p6e15_km": 271.6698919325571,
+    "rotation_period_4p2h_s": 15120.0,
+    "tau_diff_L10km_s": 1.2566370614359172,
+    "tau_diff_R100km_s": 125.66370614359172,
+    "weiss_eq10_F4_vs_anand_stand_ratio": 1.0
+  },
+  "anand_table1_checks": [
+    {
+      "Q10_diff_nT": -0.004434,
+      "Q10_nT": -12.51,
+      "Q10_pred_nT": -12.505566,
+      "Q20_nT": -2.07,
+      "key": "P1",
+      "mphi_1e12": -0.06,
+      "mrho_1e12": 14.48,
+      "mz_1e12": -171.03
+    },
+    {
+      "Q10_diff_nT": 0.001727,
+      "Q10_nT": -15.18,
+      "Q10_pred_nT": -15.181727,
+      "Q20_nT": -3.1,
+      "key": "P2",
+      "mphi_1e12": -1262.9,
+      "mrho_1e12": 25.94,
+      "mz_1e12": -207.63
+    },
+    {
+      "Q10_diff_nT": 0.000637,
+      "Q10_nT": -19.49,
+      "Q10_pred_nT": -19.490637,
+      "Q20_nT": 0.0,
+      "key": "P3",
+      "mphi_1e12": -1808.25,
+      "mrho_1e12": -0.01,
+      "mz_1e12": -266.56
+    },
+    {
+      "Q10_diff_nT": -0.003886,
+      "Q10_nT": -15.19,
+      "Q10_pred_nT": -15.186114,
+      "Q20_nT": 3.01,
+      "key": "P4",
+      "mphi_1e12": -1263.07,
+      "mrho_1e12": -25.35,
+      "mz_1e12": -207.69
+    },
+    {
+      "Q10_diff_nT": -0.001015,
+      "Q10_nT": -12.5,
+      "Q10_pred_nT": -12.498985,
+      "Q20_nT": 2.07,
+      "key": "P5",
+      "mphi_1e12": 0.05,
+      "mrho_1e12": -14.66,
+      "mz_1e12": -170.94
+    },
+    {
+      "Q10_diff_nT": 0.004651,
+      "Q10_nT": -15.18,
+      "Q10_pred_nT": -15.184651,
+      "Q20_nT": 3.01,
+      "key": "P6",
+      "mphi_1e12": 1263.02,
+      "mrho_1e12": -25.17,
+      "mz_1e12": -207.67
+    },
+    {
+      "Q10_diff_nT": 0.002831,
+      "Q10_nT": -19.49,
+      "Q10_pred_nT": -19.492831,
+      "Q20_nT": 0.0,
+      "key": "P7",
+      "mphi_1e12": 1808.24,
+      "mrho_1e12": 0.01,
+      "mz_1e12": -266.59
+    },
+    {
+      "Q10_diff_nT": 0.002221,
+      "Q10_nT": -15.17,
+      "Q10_pred_nT": -15.172221,
+      "Q20_nT": -3.01,
+      "key": "P8",
+      "mphi_1e12": 1262.54,
+      "mrho_1e12": 25.5,
+      "mz_1e12": -207.5
+    },
+    {
+      "Q10_diff_nT": -0.001,
+      "Q10_nT": -15.59,
+      "Q10_pred_nT": -15.589,
+      "Q20_nT": -0.01,
+      "key": "PA",
+      "mphi_1e12": -0.05,
+      "mrho_1e12": 0.09,
+      "mz_1e12": -213.2
+    },
+    {
+      "Q10_diff_nT": -0.000269,
+      "Q10_nT": -0.001,
+      "Q10_pred_nT": -0.000731,
+      "Q20_nT": 0.01,
+      "key": "G1",
+      "mphi_1e12": -1871.51,
+      "mrho_1e12": -0.17,
+      "mz_1e12": -0.01
+    },
+    {
+      "Q10_diff_nT": 0.000387,
+      "Q10_nT": -0.004,
+      "Q10_pred_nT": -0.004387,
+      "Q20_nT": -0.01,
+      "key": "G2",
+      "mphi_1e12": -1289.66,
+      "mrho_1e12": 0.16,
+      "mz_1e12": -0.06
+    },
+    {
+      "Q10_diff_nT": 0.00111,
+      "Q10_nT": 59.3,
+      "Q10_pred_nT": 59.29889,
+      "Q20_nT": 9.98,
+      "key": "G3",
+      "mphi_1e12": -873.87,
+      "mrho_1e12": -76.43,
+      "mz_1e12": 810.99
+    },
+    {
+      "Q10_diff_nT": -0.003987,
+      "Q10_nT": 77.65,
+      "Q10_pred_nT": 77.653987,
+      "Q20_nT": -0.01,
+      "key": "G4",
+      "mphi_1e12": -954.64,
+      "mrho_1e12": 0.12,
+      "mz_1e12": 1062.02
+    },
+    {
+      "Q10_diff_nT": -0.004129,
+      "Q10_nT": 0.02,
+      "Q10_pred_nT": 0.024129,
+      "Q20_nT": -0.01,
+      "key": "G5",
+      "mphi_1e12": 0.52,
+      "mrho_1e12": 0.17,
+      "mz_1e12": 0.33
+    },
+    {
+      "Q10_diff_nT": -6e-06,
+      "Q10_nT": 64.63,
+      "Q10_pred_nT": 64.630006,
+      "Q20_nT": 10.03,
+      "key": "G6",
+      "mphi_1e12": 0.2,
+      "mrho_1e12": -74.85,
+      "mz_1e12": 883.9
+    },
+    {
+      "Q10_diff_nT": 0.00122,
+      "Q10_nT": 95.75,
+      "Q10_pred_nT": 95.74878,
+      "Q20_nT": -0.02,
+      "key": "G7",
+      "mphi_1e12": 2.01,
+      "mrho_1e12": 0.28,
+      "mz_1e12": 1309.49
+    },
+    {
+      "Q10_diff_nT": -0.001522,
+      "Q10_nT": 49.0,
+      "Q10_pred_nT": 49.001522,
+      "Q20_nT": -3.98,
+      "key": "CP*",
+      "mphi_1e12": 0.0,
+      "mrho_1e12": 31.56,
+      "mz_1e12": 670.16
+    },
+    {
+      "Q10_diff_nT": 1.2e-05,
+      "Q10_nT": -0.0005,
+      "Q10_pred_nT": -0.000512,
+      "Q20_nT": 0.0,
+      "key": "CB*",
+      "mphi_1e12": 0.0,
+      "mrho_1e12": 0.0,
+      "mz_1e12": -0.007
+    }
+  ],
+  "anand_table1_count": 18,
+  "anand_table1_max_Q10_diff_nT": 0.0046514154768377836,
+  "anand_verbatim_findings": [
+    {
+      "id": "agu.tex:line_Psych's",
+      "line": 327,
+      "note": "Typo 'Psych's' in Table 1 caption",
+      "snippet": "Psych's"
+    },
+    {
+      "id": "agu.tex:line_stray_brace",
+      "line": 268,
+      "note": "Stray closing brace 'Table}' in Sec. 2.4",
+      "snippet": "Table} \\ref{tab:all}"
+    },
+    {
+      "id": "agu.tex:line_inverted_ratio",
+      "line": 457,
+      "note": "Inverted phrasing: quadrupole-to-dipole ratio is the non-dipolar diagnostic (Sec. 5.1)",
+      "snippet": "ratio of the dipole to the quadrupole coefficient is significantly non-zero"
+    },
+    {
+      "id": "agu.tex:line_M_ind_10x",
+      "line": 434,
+      "note": "Factor-of-10 arithmetic error: gives 1.000e13 A m^2 at R=100 km, B_sw=2 nT (Sec. 4.2)",
+      "snippet": "M_{\\rm ind} \\sim 2\\pi R^3 B_{\\rm sw}/\\mu_0 \\sim 10^{14}"
+    },
+    {
+      "id": "si.tex:eq_V_wrong_r_power",
+      "line": 255,
+      "note": "SI Eq. (eqn:V) writes a^{n+1}/r instead of (a/r)^{n+1} (violates Laplace equation)",
+      "snippet": "\\frac{a^{n+1}}{r}"
+    },
+    {
+      "id": "si.tex:S2_tau_diff_contradiction",
+      "line": 267,
+      "note": "SI Text S2 claims 10 km crust tau_diff >> 4.2 h (15120 s), contradicting main-text 100 Ohm m value (tau_diff = 1.257 s for 10 km, 125.7 s for 100 km)",
+      "snippet": "much longer than the asteroid's rotational period"
+    },
+    {
+      "id": "si.tex:S1_quadruple_typo",
+      "line": 264,
+      "note": "Minor typo 'quadruple' for 'quadrupole' in SI Text S1",
+      "snippet": "quadruple moment"
+    }
+  ],
+  "iron_meteorite_vol_mag_range_Apm": [
+    0.34,
+    41.0
+  ],
+  "mittelholz_psyche_mentions": 4,
+  "sources": [
+    {
+      "doi": "10.1007/s11214-023-00965-z",
+      "id": "Weiss2023",
+      "pmcid": "PMC10049963",
+      "venue": "Space Sci. Rev. 219, 22 (2023)"
+    },
+    {
+      "doi": "10.1007/s10712-025-09896-6",
+      "id": "Mittelholz2025",
+      "pmcid": "PMC13194380",
+      "venue": "Surv. Geophys. 47(3), 619-675 (2025)"
+    },
+    {
+      "arxiv": "2503.17311",
+      "doi": "10.1029/2025JE009219",
+      "id": "Anand2026",
+      "venue": "J. Geophys. Res. Planets 131(3), e2025JE009219 (2026)"
+    }
+  ],
+  "weiss_verbatim_formula_typos": [
+    {
+      "equation": "Eq. (11)",
+      "id": "weiss2023_eq11_vec_r",
+      "issue": "Uses \\vec{r} instead of \\vec{r}_p in numerator and mixes r_p vs r_P"
+    },
+    {
+      "equation": "unnumbered after Eq. (12)",
+      "id": "weiss2023_h10_after_eq12",
+      "issue": "Writes (h_1^{0,i})^2 instead of (g_1^{1,i})^2 in dipole moment norm (h_1^0 does not exist because sin(0*phi)=0)"
+    },
+    {
+      "equation": "Eq. (13)",
+      "id": "weiss2023_eq13_sqrt",
+      "issue": "Includes spurious sqrt() inside the sum over m in Lowes-Mauersberger spectrum R_l (and switches symbols a, r vs r_0, r_P from Eq. 12)"
+    }
+  ]
+}
