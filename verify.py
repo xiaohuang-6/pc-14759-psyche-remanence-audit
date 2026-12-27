@@ -22,9 +22,14 @@ Checks:
      reconciliation (|z| <= 2.0 for cases 1,2,3,5,7; Jensen residual documented for 0,4,6)
   7. Theorem 4: Primary-source audit consistency checks (Anand 2026 Table 1 Q10/mz
      conversion, PA mean, M_ind factor-of-10 check, Weiss 2023 F=4 equivalence &
-     formula typos) + Psyche prior-sensitivity thresholds
-  8. Markdown balanced $ / $$ delimiters, anti-regression check forbidding full-Runcorn
-     claims on homothetic ellipsoids, and summary.json consistency
+     formula typos) + shell-clipped Psyche prior-sensitivity thresholds (90-dps Arb
+     flat-slab checks + spherical-shell integral + 3D MC cross-check) + rev-2
+     topology scatter, shape-interpolation bracket, homothetic dipole-cancellation
+     corollary (exact SymPy proof), and Anand CB reconciliation
+  8. Markdown balanced $ / $$ delimiters, anti-regression checks (forbidding
+     full-Runcorn claims on homothetic ellipsoids, unconditional sharp-separation
+     claims, and active unclipped 0.722/0.960/4.523 A/m thresholds), and
+     summary.json consistency
 """
 from __future__ import annotations
 
@@ -364,18 +369,104 @@ def check_literature() -> dict:
     assert len(lit["weiss_verbatim_formula_typos"]) == 3
     assert len(lit["anand_verbatim_findings"]) == 7
 
-    # Independently check Psyche prior-sensitivity thresholds
+    # Independently check Psyche shell-clipped prior-sensitivity thresholds
     ps = json.load(open(os.path.join(HERE, "data", "psyche_prior_sensitivity.json"), encoding="utf-8"))
     clt_fac = math.sqrt(8.0 / (3.0 * math.pi))
-    V_55 = (4.0 * math.pi / 3.0) * (111e3**3 - 55.5e3**3)
-    e_m_40 = clt_fac * math.sqrt(V_55 * (40e3)**3)
-    m_thr_40 = 2.0e14 / e_m_40
-    assert abs(ps["random_no_dynamo_crust"]["55.5km_shell_05_10"]["coherence_scales"]["lc_40km"]["M_thr_2e14_Apm"] - m_thr_40) < 1e-6
+
+    def l_tile(t_km: float, lc_km: float) -> float:
+        return t_km * (1.0 - t_km / (3.0 * lc_km)) if t_km <= lc_km else lc_km * (1.0 - lc_km / (3.0 * t_km))
+
+    for sname, t_km in [("10km_crust", 10.0), ("40km_crust", 40.0), ("55.5km_shell_05_10", 55.5)]:
+        V_m3 = (4.0 * math.pi / 3.0) * (111e3**3 - ((111.0 - t_km) * 1e3) ** 3)
+        for lname, lc_km in [("lc_10km", 10.0), ("lc_13.32km", 13.32), ("lc_40km", 40.0)]:
+            row = ps["random_no_dynamo_crust"][sname]["coherence_scales"][lname]
+            veff_tile = (lc_km * 1e3) ** 2 * (l_tile(t_km, lc_km) * 1e3)
+            em_tile = clt_fac * math.sqrt(V_m3 * veff_tile)
+            assert abs(row["M_thr_2e14_Apm"] - 2.0e14 / em_tile) < 1e-6
+            assert abs(row["M_thr_2p66e14_Apm"] - 2.66e14 / em_tile) < 1e-6
+            assert abs(row["M_thr_1p253e15_Apm"] - 1.253e15 / em_tile) < 1e-6
+            veff_cap = (lc_km * 1e3) ** 2 * (min(t_km, lc_km) * 1e3)
+            em_cap = clt_fac * math.sqrt(V_m3 * veff_cap)
+            assert abs(row["models"]["columnar_cap_lc2_min_t_lc"]["M_thr_2e14_Apm"] - 2.0e14 / em_cap) < 1e-6
+    # Specifically guard 10 km crust, 40 km coherence against reverting to unclipped 0.722 A/m
+    r10_40 = ps["random_no_dynamo_crust"]["10km_crust"]["coherence_scales"]["lc_40km"]
+    assert 1.45 < r10_40["M_thr_2e14_Apm"] < 1.56, f"Unexpected clipped 10km/40km M_thr: {r10_40['M_thr_2e14_Apm']}"
+    assert 1.30 < r10_40["models"]["sph_shell_tophat_ball"]["M_thr_2e14_Apm"] < 1.36
+    assert 1.43 < r10_40["models"]["sph_shell_gaussian"]["M_thr_2e14_Apm"] < 1.50
+    assert 1.68 < r10_40["models"]["sph_shell_exponential"]["M_thr_2e14_Apm"] < 1.75
+    assert ps["clipping_methodology"]["max_rel_err_slab_vs_sph_shell_ball"] < 0.02
+    for mk, mv in ps["clipping_methodology"]["arb_95dps_flat_slab_checks"].items():
+        assert mv < 1e-80, f"Arb clipped formula check too large: {mk}={mv}"
+    for mck, mcv in ps["clipping_methodology"]["mc_clipped_cubic_spherical_shell"].items():
+        assert 0.95 < mcv["V_eff_ratio_mc_over_tile"] < 1.05, f"MC clipped shell mismatch {mck}: {mcv['V_eff_ratio_mc_over_tile']}"
+    # Verify flat-slab ball exact formula directly with 90-dps Arb
+    t10_a, lc40_a = ARB(10), ARB(40)
+    rc_a = lc40_a * (ARB(3) / (4 * PI_A)) ** (ARB(1) / 3)
+    ball_f = PI_A * (rc_a**2 * t10_a - t10_a**3 / 6)
+    ball_q = 2 * flint.acb.integral(lambda z, _: PI_A * (rc_a**2 - z * z) * (1 - z / t10_a), flint.acb(0), flint.acb(t10_a), rel_tol=1e-75).real
+    assert abs(float((ball_f - ball_q).mid())) + float((ball_f - ball_q).rad()) < 1e-75
     assert abs(ps["corrected_induced_B_rms_nT"]["R100km_2nT"]["OrbitD_186.48km"] - (1e-7 * 1e9 * math.sqrt(2.0) * 1.0e13 / (186.48e3)**3)) < 1e-8
+
+    # Independently verify rev2_topology_and_cb.json
+    r2 = json.load(open(os.path.join(HERE, "data", "rev2_topology_and_cb.json"), encoding="utf-8"))
+    for c_k in ("0", "4"):
+        sc = r2["archive_realization_scatter"][c_k]
+        assert sc["ndf_std"] > 0.09 and (sc["ndf_max"] - sc["ndf_min"]) > 0.5
+        assert abs(sc["m_over_M_cv"] - math.sqrt(3.0 * math.pi / 8.0 - 1.0)) < 0.02
+    for rk in ("t10_lc13.32", "t10_lc40", "t55.5_lc13.32", "t55.5_lc40"):
+        rd = r2["random_crust_3d_scatter"][rk]["ndf_OrbitD"]
+        assert (rd["q95"] - rd["q05"]) > 0.25
+    ma = r2["matched_dynamo_vs_random"]["match_10km_rand_0deg"]
+    assert 0.0 < ma["alpha_star"] < 0.1 and abs(ma["dynamo_ndf_OrbitD"] - ma["target_rand_ndf_OrbitD"]) < 1e-6
+    ma45 = r2["matched_dynamo_vs_random"]["match_10km_rand_45deg"]
+    assert 0.05 < ma45["alpha_star"] < 0.5 and abs(ma45["dynamo_ndf_OrbitD"] - ma45["target_rand_ndf_OrbitD"]) < 1e-6
+
+    # Re-prove homothetic ellipsoid general dipole-cancellation corollary for k=1..3 symbolically
+    a_s, b_s, c_s = sp.symbols("a b c", positive=True)
+    Xs, Ys, Zs = sp.symbols("X Y Z", real=True)
+    inv_R2 = Xs**2 / a_s**2 + Ys**2 / b_s**2 + Zs**2 / c_s**2
+    R2s = Xs**2 + Ys**2 + Zs**2
+
+    def s2_int(p: int, q: int, r: int):
+        if p % 2 or q % 2 or r % 2:
+            return sp.Integer(0)
+        return 2 * sp.gamma(sp.Rational(p + 1, 2)) * sp.gamma(sp.Rational(q + 1, 2)) * sp.gamma(sp.Rational(r + 1, 2)) / sp.gamma(sp.Rational(p + q + r + 3, 2))
+
+    for label, k, num_poly, p_den in [
+        ("k1_m0_dipole", 1, Zs, 3),
+        ("k2_m0_quad", 2, 3 * Zs**2 - R2s, 5),
+        ("k3_m0_oct", 3, Zs * (5 * Zs**2 - 3 * R2s), 7),
+    ]:
+        w = sp.Integer(1) if k == 1 else sp.expand(inv_R2 ** ((k - 1) // 2)) if k % 2 == 1 else sp.expand(inv_R2)
+        for v in (Xs, Ys, Zs):
+            g = sp.expand((sp.diff(num_poly, v) - p_den * v * num_poly) * w)
+            poly = sp.Poly(g, Xs, Ys, Zs)
+            tot = sp.simplify(sum(cf * s2_int(*mon) for mon, cf in poly.terms()))
+            assert tot == 0, f"Homothetic corollary failed for {label}/{v}: {tot}"
+        assert r2["homothetic_corollary"]["sympy_triaxial_k1_to_k5"][label] == [0, 0, 0]
+    for ck, cv in r2["homothetic_corollary"]["sympy_triaxial_k1_to_k5"].items():
+        assert cv == [0, 0, 0], f"Corollary JSON nonzero for {ck}: {cv}"
+    for ok, ov in r2["homothetic_corollary"]["offcenter_numerical_checks"].items():
+        assert ov["dipole_leak_shell"] < 1e-12, f"Offcenter homothetic leak {ok}: {ov['dipole_leak_shell']}"
+    assert abs(r2["homothetic_corollary"]["odd_star_shape_control_1p0p2P3"]["k1_normalized_mz"]) < 1e-12
+    assert abs(r2["homothetic_corollary"]["odd_star_shape_control_1p0p2P3"]["k3_normalized_mz"]) > 1e-3
+
+    # Verify Anand CB reconciliation consistency
+    cb = r2["anand_cb_reconciliation"]
+    cd_cb = cb["models"]["125x125x85_const_depth_10km_off25_0_25_45deg"]
+    hm_cb = cb["models"]["125x125x85_homothetic_lam09_off25_0_25_45deg"]
+    assert cd_cb["dipole_leak_shell"] > 0.03 and cd_cb["Q10_CB_chi4_nT"] > 20.0
+    assert hm_cb["dipole_leak_shell"] < 1e-12 and hm_cb["OrbitD"]["ndf"] > 0.9999
+    assert cb["ratio_const_depth_offcenter_to_CB_reported"] > 4.0e4
+    conv = cb["rev_mlx_single_layer_convergence"]
+    assert [r["n"] for r in conv] == [101, 201, 401, 801]
+    assert all(r["Q10_nT"] < 0 for r in conv)
+    assert all(abs(conv[i + 1]["Q10_nT"]) < abs(conv[i]["Q10_nT"]) for i in range(3))
 
     print(
         f"GATE 5 [LITERATURE]: PASS (Anand T1 18/18 max_Q10_diff={max_d:.5f} nT, "
-        f"M_ind=1.000e13 A m^2 [10x error], Weiss typos=3, Anand+SI findings=7)"
+        f"M_ind=1.000e13 A m^2 [10x error], clipped 10km/40km M_thr={r10_40['M_thr_2e14_Apm']:.3f} A/m, "
+        f"CB ratio={cb['ratio_const_depth_offcenter_to_CB_reported']:.2e}x, Weiss typos=3, Anand+SI findings=7)"
     )
     return lit
 
@@ -407,14 +498,26 @@ def check_docs_and_summary(audit: dict, certs: dict, re_res: dict, lit: dict) ->
         s_count = sum(1 for i, ch in enumerate(joined_no_dd) if ch == "$" and (i == 0 or joined_no_dd[i - 1] != "\\"))
         assert s_count % 2 == 0, f"Unbalanced $ in {fn}: {s_count}"
 
-        # Anti-regression: forbid claiming homothetic ellipsoid satisfies full Runcorn's theorem
+        # Anti-regression: forbid withdrawn rev-0/rev-1 claims
         low = txt.lower()
         for pat in [
             r"homothetic[^.\n]{0,80}still satisf(?:y|ies) runcorn",
             r"homothetic[^.\n]{0,80}satisf(?:y|ies) runcorn'?s theorem identically",
             r"reconciles all 8 archived cases",
+            r"sharply separate",
+            r"sharply distinct",
+            r"clean radial-decay fingerprint",
         ]:
             assert re.search(pat, low) is None, f"Forbidden withdrawn claim matched /{pat}/ in {fn}"
+        if fn in ("README.md", "proof.md"):
+            for ln in txt.splitlines():
+                ln_l = ln.lower()
+                if any(tok in ln_l for tok in ("withdrawn", "unclipped", "superseded")):
+                    continue
+                for bad in ("0.722", "0.960"):
+                    assert bad not in ln, f"Active unclipped threshold {bad} found in {fn}: {ln}"
+                if "40.0" in ln or "40 km" in ln:
+                    assert "4.523" not in ln, f"Active unclipped 4.523 found in 40 km line of {fn}: {ln}"
 
     summary = json.load(open(os.path.join(HERE, "summary.json"), encoding="utf-8"))
     assert summary["problem"] == "PC-014759"
@@ -428,6 +531,8 @@ def check_docs_and_summary(audit: dict, certs: dict, re_res: dict, lit: dict) ->
     assert summary["lit_anand_table1_checks"] == lit["anand_table1_count"]
     assert summary["lit_weiss_formula_typos"] == len(lit["weiss_verbatim_formula_typos"])
     assert summary["lit_anand_findings"] == len(lit["anand_verbatim_findings"])
+    assert summary["homothetic_cor_k1_to_k5_exact_zero"] is True
+    assert summary["tamper_tests_rejected"] == "24/24"
     print(f"GATE 6 [DOCS_SUMMARY]: PASS ({len(md_files)} markdown files balanced $, anti-regression clean, summary.json valid)")
     return summary
 
@@ -576,6 +681,26 @@ def run_tamper_suite() -> None:
             d = json.load(open(p)); d["random_no_dynamo_crust"]["55.5km_shell_05_10"]["coherence_scales"]["lc_40km"]["M_thr_2e14_Apm"] = 10.0
             open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/psyche_prior_sensitivity.json")
 
+        def m21_clipped_10km_lc40_revert(dst: str) -> None:
+            p = os.path.join(dst, "data", "psyche_prior_sensitivity.json")
+            d = json.load(open(p)); d["random_no_dynamo_crust"]["10km_crust"]["coherence_scales"]["lc_40km"]["M_thr_2e14_Apm"] = 0.7218696635982366
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/psyche_prior_sensitivity.json")
+
+        def m22_doc_sharply_separate_claim(dst: str) -> None:
+            p = os.path.join(dst, "README.md")
+            open(p, "a", encoding="utf-8").write("\nField topology and radial decay sharply separate candidate models.\n")
+            rehash_manifest(dst, "README.md")
+
+        def m23_rev2_cb_leak_corrupt(dst: str) -> None:
+            p = os.path.join(dst, "data", "rev2_topology_and_cb.json")
+            d = json.load(open(p)); d["anand_cb_reconciliation"]["models"]["125x125x85_const_depth_10km_off25_0_25_45deg"]["dipole_leak_shell"] = 0.0
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/rev2_topology_and_cb.json")
+
+        def m24_rev2_homothetic_cor_nonzero(dst: str) -> None:
+            p = os.path.join(dst, "data", "rev2_topology_and_cb.json")
+            d = json.load(open(p)); d["homothetic_corollary"]["sympy_triaxial_k1_to_k5"]["k3_m0_oct"] = [0, 0, 1]
+            open(p, "w").write(json.dumps(d)); rehash_manifest(dst, "data/rev2_topology_and_cb.json")
+
         tests = [
             ("01_manifest_readme", m01_manifest_corrupt_readme),
             ("02_archive_problem_id", m02_archive_manifest_wrong_problem),
@@ -597,6 +722,10 @@ def run_tamper_suite() -> None:
             ("18_homothetic_zero_octupole", m18_homothetic_zero_octupole),
             ("19_thm3_grid_case5_corrupt", m19_thm3_grid_case5_corrupt),
             ("20_psyche_M_thr_corrupt", m20_psyche_M_thr_corrupt),
+            ("21_clipped_10km_lc40_revert", m21_clipped_10km_lc40_revert),
+            ("22_doc_sharply_separate_claim", m22_doc_sharply_separate_claim),
+            ("23_rev2_cb_leak_corrupt", m23_rev2_cb_leak_corrupt),
+            ("24_rev2_homothetic_cor_nonzero", m24_rev2_homothetic_cor_nonzero),
         ]
         passed = sum(test_mutation(n, fn) for n, fn in tests)
         print(f"TAMPER_TESTS_REJECTED={passed}/{len(tests)}")
